@@ -3,116 +3,564 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1a12">
+<meta name="description" content="Johto, revisited. A new stop with every post, from New Bark Town to Mt. Silver.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>The Johto Journal</title>
-<meta name="description" content="Johto, revisited. A new stop every Monday, from New Bark Town to Mt. Silver.">
-<meta name="theme-color" content="#11281b">
-<link rel="icon" href="avatar.png">
-<meta property="og:title" content="The Johto Journal">
-<meta property="og:description" content="Johto, revisited. A new stop every Monday.">
-<meta property="og:image" content="avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#11281b;--bg2:#173523;--line:rgba(216,183,101,.35);--gold:#d8b765;--ink:#f3e7c4;--soft:#cdbf98;--dim:#8f9a85;color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-html{background:var(--bg)}
-body{min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,#1f4330 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:400 16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;padding:0 max(18px,env(safe-area-inset-left)) 0 max(18px,env(safe-area-inset-right))}
-.wrap{max-width:760px;margin:0 auto}
-.serif{font-family:"Shippori Mincho B1",Georgia,serif}
-.kick{font-weight:700;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
-header{padding:56px 0 28px;text-align:center}
-header img{width:84px;height:84px;border-radius:50%;display:block;margin:0 auto 22px;box-shadow:0 0 0 1px var(--line)}
-h1{font-family:"Shippori Mincho B1",Georgia,serif;font-weight:800;font-size:clamp(44px,11vw,76px);line-height:1;margin:14px 0 14px;text-wrap:balance}
-h1 em{font-style:normal;color:var(--gold)}
-.lead{color:var(--soft);max-width:30em;margin:0 auto}
-.ig{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:10px 18px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.04em}
-.status{margin:26px auto 0;padding:14px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
-.status b{color:var(--ink);font-weight:700}
-.route{list-style:none;padding:0;margin:26px 0 40px;position:relative}
-.route::before{content:"";position:absolute;left:31px;top:10px;bottom:10px;border-left:1.5px dashed var(--line)}
-.stop{position:relative;margin:0 0 14px}
-.row{display:flex;align-items:center;gap:16px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:8px 0;cursor:pointer}
-.row:disabled{cursor:default}
-.dot{flex:none;width:64px;height:64px;border-radius:50%;background:var(--bg2);box-shadow:0 0 0 1.5px var(--line);display:grid;place-items:center;overflow:hidden;position:relative;z-index:1}
-.dot img{width:84%;height:84%;object-fit:contain}
-.locked .dot img{filter:grayscale(1) brightness(.35)}
-.meta{min-width:0;flex:1}
-.meta .kick{font-size:11px}
-.meta h2{font-family:"Shippori Mincho B1",Georgia,serif;font-weight:700;font-size:24px;line-height:1.15;margin-top:2px}
-.locked .meta h2{color:var(--dim)}
-.when{font-size:13px;color:var(--dim);margin-top:2px}
-.open .when{color:var(--gold)}
-.chev{flex:none;color:var(--gold);transition:transform .25s}
-.stop.expanded .chev{transform:rotate(90deg)}
-.detail{display:none;margin:8px 0 18px 80px}
-.stop.expanded .detail{display:block}
-.detail p{color:var(--soft);max-width:34em}
-.jp{font-size:13px;letter-spacing:.3em;color:var(--dim);margin-bottom:8px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.card{aspect-ratio:63/88;border-radius:8px;overflow:hidden;background:var(--bg2);box-shadow:0 6px 16px rgba(0,0,0,.35);border:0;padding:0;cursor:zoom-in}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
-.posts{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
-.posts a{font-size:13px;color:var(--gold)}
-footer{padding:20px 0 calc(40px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--dim);border-top:1px solid var(--line)}
-footer a{color:var(--dim)}
-#lb{position:fixed;inset:0;background:rgba(5,14,9,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px;z-index:9}
-#lb[hidden]{display:none}
-#lb img{max-width:min(420px,88vw);max-height:76vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-#lb .cap{font-size:14px;color:var(--soft);text-align:center}
-#lb .cap b{color:var(--ink);font-family:"Shippori Mincho B1",Georgia,serif;font-size:20px;display:block}
-@media (max-width:520px){.detail{margin-left:0}.route::before{display:none}.dot{width:56px;height:56px}.meta h2{font-size:21px}}
+/* Il viaggio di Johto — la vista per chi inquadra il QR nel binder: un racconto da sfogliare, oro su cuoio verde */
+:root{
+ --ink:#efe6cc;--muted:#a9b8a8;--dim:#6f8574;--gold:#d8b765;--gold-2:#f3dfa2;--gold-deep:#8d6c22;
+ --leather:#0c1a12;--leather-2:#13271b;--leather-3:#1b3526;--line:rgba(216,183,101,.22);--card:#102117;
+ --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+ --f-body:"Zen Kaku Gothic New","Hiragino Sans","Segoe UI",system-ui,sans-serif;
+ --f-mono:"DM Mono",ui-monospace,Menlo,monospace;
+ color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--leather);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--leather)}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:var(--gold-2)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;margin:0;text-wrap:balance;line-height:1.15}
+
+/* Copertina */
+.cover{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding-block:calc(env(safe-area-inset-top,0px) + 40px) 60px;
+ background:radial-gradient(90% 70% at 50% 35%,#1f3d2b 0%,#10231a 55%,var(--leather) 100%)}
+.cover::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
+ background-image:repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+.cover .frame{position:absolute;inset:max(14px,env(safe-area-inset-top,0px)) 14px 14px;border:1px solid var(--line);border-radius:18px;pointer-events:none}
+.cover .frame::before{content:"";position:absolute;inset:7px;border:1px solid rgba(216,183,101,.12);border-radius:13px}
+.cover-in{position:relative;z-index:1;display:grid;gap:18px;justify-items:center;max-width:620px}
+.cover h1{font-size:clamp(56px,15vw,132px);letter-spacing:.32em;margin-right:-.32em;font-weight:800;
+ background:linear-gradient(180deg,var(--gold-2),var(--gold) 55%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 18px rgba(216,183,101,.18))}
+.cover .jp{font-family:var(--f-display);font-size:clamp(18px,4.4vw,26px);letter-spacing:.6em;margin-right:-.6em;color:var(--gold)}
+.cover p.lead{font-size:clamp(16px,4vw,19px);color:var(--ink);max-width:34ch;margin:6px 0 0}
+.cover .by{color:var(--muted);font-size:14px}
+.rule{width:min(240px,50vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+.rule::after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);background:transparent;color:var(--gold);font-size:12px;text-shadow:0 0 0 var(--leather)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border-radius:99px;padding:11px 20px;min-height:44px;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1a1408;border-color:transparent;font-weight:700}
+.scroll-hint{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:var(--dim);font-size:12px;letter-spacing:.2em;text-transform:uppercase;z-index:1}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold-2);opacity:0;animation:tw 5s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.8;transform:scale(1)}}
+
+/* Numeri */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:64px auto 0}
+.fact{background:var(--leather-2);padding:18px 16px;text-align:center}
+.fact b{display:block;font-family:var(--f-display);font-size:34px;color:var(--gold-2);line-height:1.1}
+.fact span{font-size:13px;color:var(--muted)}
+.intro{max-width:62ch;margin:48px auto 0;text-align:center;color:var(--ink);font-size:17px}
+.intro em{color:var(--gold-2);font-style:normal}
+
+/* Mappa dei capitoli */
+.map{margin-top:64px;display:grid;gap:18px}
+/* La carta del viaggio: Johto disegnata in oro, come le stampe del binder */
+.jm{max-width:820px;width:100%;margin:0 auto;display:grid;gap:14px}
+.jm svg{display:block;width:100%;height:auto;border-radius:16px;background:#0b1811;box-shadow:inset 0 0 0 1px var(--line),0 24px 50px rgba(0,0,0,.45)}
+.jm .pl{cursor:pointer;outline:none}
+@media (prefers-reduced-motion:reduce){.jm .pl.on .sel{animation:none}}
+.jm .pl .ic{fill:#d8b765;transition:fill .15s ease}
+.jm .pl .sel{fill:none;stroke:var(--gold-2);stroke-width:2;opacity:0}
+.jm .pl:hover .ic,.jm .pl:focus-visible .ic{fill:var(--gold-2)}
+.jm .pl:focus-visible .sel{opacity:.6}
+.jm .pl.on .ic{fill:var(--gold-2)}
+.jm .pl.on .sel{opacity:1;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.jm .st{cursor:pointer;outline:none}
+.jm .st circle.b{fill:#0b1811;stroke:var(--gold);stroke-width:1.6}
+.jm .st text{font-family:var(--f-mono);font-size:10px;font-weight:500;fill:var(--gold-2);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.jm .st .ring{fill:none;stroke:var(--gold);stroke-width:.8}
+.jm .st:hover circle.b,.jm .st:focus-visible circle.b{fill:#1f3d2b}
+.jm .st.on text{fill:#1a1408}
+.jm .st.on circle.b{fill:var(--gold-2);stroke:var(--gold-2)}
+.jm .halo{fill:none;stroke:var(--gold-2);stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center}
+.jm .st.on .halo{animation:halo 1.8s ease-out infinite}
+@keyframes halo{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.jm .lbl{font-family:var(--f-display);font-size:11.5px;font-weight:700;fill:var(--gold-2);letter-spacing:.03em;pointer-events:none;paint-order:stroke;stroke:#0b1811;stroke-width:3px;stroke-linejoin:round}
+.jm .lbl.k{font-family:var(--f-mono);font-size:11px;letter-spacing:.3em;stroke:none}
+.jm-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--leather-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.jm-card .n{grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--leather);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:17px}
+.jm-card h3{font-size:22px}
+.jm-card p{margin:0;color:var(--ink);font-size:14.5px}
+.jm-card .mono{font-size:11px}
+.jm-acts{grid-column:1/-1;display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.jm-acts .btn{min-height:42px;padding:9px 16px;font-size:14px}
+.jm-acts .sp{flex:1}
+.jm-rows{grid-column:1/-1;display:grid;gap:6px;margin-top:8px}
+.jm-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:#0b1811;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.jm-row:hover,.jm-row:focus-visible{border-color:var(--gold)}
+.jm-row b{width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--gold-2);display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;font-weight:500}
+.jm-row span{min-width:0}.jm-row small{display:block;color:var(--muted);font-size:12.5px}
+.jm-row i{font-style:normal;color:var(--gold)}
+.jm-hint{text-align:center;color:var(--dim);font-size:12.5px;margin:0}
+@media (prefers-reduced-motion:reduce){.jm .halo{animation:none}}
+.map details{max-width:620px;margin:0 auto;width:100%}
+.map summary{cursor:pointer;color:var(--muted);font-size:14px;text-align:center;list-style:none}
+.map summary::-webkit-details-marker{display:none}
+.map details[open] summary{margin-bottom:14px}
+
+.map-ch{display:grid;gap:10px}
+.map-ch h3{font-size:15px;font-family:var(--f-body);font-weight:700;color:var(--gold);letter-spacing:.06em}
+.map-list{display:flex;flex-wrap:wrap;gap:8px}
+.map-list a{font-size:13.5px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--leather-2)}
+.map-list a:hover{border-color:var(--gold)}
+.map-list a small{font-family:var(--f-mono);font-size:11px;color:var(--dim);margin-right:6px}
+
+/* Capitoli e tappe */
+.chapter{margin-top:120px;text-align:center;display:grid;gap:10px;justify-items:center}
+.chapter .num{font-family:var(--f-display);font-size:64px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--gold)}
+.chapter h2{font-size:clamp(30px,7vw,48px)}
+.stop{margin-top:84px;display:grid;gap:22px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 70px)}
+.stop-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:start}
+.stop-n{font-family:var(--f-display);font-size:15px;color:var(--leather);background:var(--gold);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;margin-top:4px}
+.stop-head .mono{grid-column:2}
+.stop-head h3{grid-column:2;font-size:clamp(26px,5.6vw,38px)}
+.stop-head .jp{grid-column:2;color:var(--gold);font-family:var(--f-display);letter-spacing:.2em}
+.stop-head p{grid-column:2;margin:4px 0 0;max-width:62ch;color:var(--ink)}
+.medal-chip{grid-column:2;display:inline-flex;gap:8px;align-items:center;justify-self:start;font-size:13px;color:var(--gold-2);border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 6px}
+.medal-chip svg{width:26px;height:26px}
+
+/* La doppia pagina */
+.book{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:18px;border-radius:18px;
+ background:radial-gradient(120% 90% at 50% 0%,#24432f,#10221a 70%);box-shadow:inset 0 0 0 2px #08120c,inset 0 0 50px rgba(0,0,0,.55),0 30px 60px rgba(0,0,0,.45)}
+.book::before{content:"";position:absolute;top:12px;bottom:12px;left:50%;width:10px;transform:translateX(-50%);border-radius:6px;background:repeating-linear-gradient(0deg,#c9a54a 0 2px,#6d5a28 2px 4px);opacity:.7;box-shadow:0 0 0 3px #0b1711}
+.pg{min-width:0;background:linear-gradient(160deg,#16261d,#0b1610);border-radius:9px;padding:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.pg.empty{visibility:hidden}
+.pg-h{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#b4a272}
+.pk{position:relative;aspect-ratio:63/88;border:0;padding:0;border-radius:6px;overflow:hidden;cursor:zoom-in;background:var(--card);color:var(--ink);font:inherit;
+ box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 14px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.pk::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 72%,rgba(255,255,255,.08) 100%)}
+.pk:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 0 1px var(--gold),0 14px 26px rgba(0,0,0,.45)}
+.pk:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+.pk img,.pk svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:grid;align-content:end;gap:3px;padding:8px;text-align:left;background:linear-gradient(170deg,var(--era,#2a4a37),#0e1d14 75%)}
+.ph b{font-size:12px;line-height:1.2}.ph small{font-family:var(--f-mono);font-size:9.5px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:760px){.book{grid-template-columns:minmax(0,1fr);gap:16px;padding:10px}.book::before{display:none}.pg.empty{display:none}.stop-head{grid-template-columns:minmax(0,1fr)}.stop-n{display:none}.stop-head>*{grid-column:1!important}}
+
+/* Medaglie */
+.band{margin-top:130px;padding-block:70px;background:linear-gradient(180deg,transparent,var(--leather-2) 18%,var(--leather-2) 82%,transparent)}
+.band h2{font-size:clamp(28px,6vw,42px);text-align:center}
+.band p.sub{text-align:center;color:var(--muted);max-width:56ch;margin:10px auto 0}
+.medals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.medals .pk{cursor:zoom-in}
+@media (max-width:560px){.medals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.thanks{text-align:center;margin-top:24px;color:var(--ink)}
+.thanks b{color:var(--gold-2)}
+
+/* Fine */
+.end{min-height:80svh;display:grid;place-items:center;text-align:center;margin-top:60px;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px));
+ background:radial-gradient(70% 60% at 50% 60%,#2a2414 0%,var(--leather) 70%)}
+.end h2{font-size:clamp(34px,8vw,64px)}
+.end p{color:var(--muted);max-width:44ch;margin:14px auto 0}
+
+/* Barra del viaggio: dove sei, tappa precedente e successiva, indice */
+.stop,.chapter,#mappa,#intro,.pg{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 62px)}
+.vb{position:fixed;z-index:22;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(12px,env(safe-area-inset-left,0px));right:calc(max(12px,env(safe-area-inset-right,0px)) + 44px);max-width:520px;margin-inline:auto;
+ display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:stretch;height:38px;border-radius:99px;border:1px solid rgba(216,183,101,.45);
+ background:rgba(12,26,18,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.35);overflow:hidden;transition:opacity .3s ease,transform .3s ease}
+.vb.hide{opacity:0;transform:translateY(-14px);pointer-events:none}
+.vb button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vb button:focus-visible{outline:2px solid var(--gold);outline-offset:-3px;border-radius:99px}
+.vb .vb-a{display:grid;place-items:center;color:var(--gold);font-size:22px;line-height:1;padding-bottom:3px}
+.vb .vb-a:disabled{opacity:.25;cursor:default}
+.vb .vb-t{min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 4px}
+.vb-k{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--gold);white-space:nowrap}
+.vb-k:empty{display:none}
+.vb-name{font-size:14.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.vb-ch{width:10px;height:6px;flex:none;color:var(--gold)}
+.vb-pr{position:absolute;left:20px;right:20px;bottom:0;height:2px;background:rgba(216,183,101,.14)}
+.vb-pr i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
+/* Indice */
+.ix{position:fixed;inset:0;z-index:38;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,10,7,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.ix-in{width:min(560px,100%);max-height:min(86svh,780px);overflow:auto;overscroll-behavior:contain;background:var(--leather);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;
+ padding:0 max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -20px 50px rgba(0,0,0,.5)}
+@media (min-width:761px){.ix{align-items:center}.ix-in{border-radius:18px;border-bottom:1px solid var(--line)}}
+.ix-hd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 10px;background:var(--leather)}
+.ix-hd h2{font-size:22px;margin:0}
+.ix-hd button{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;padding:7px 15px;min-height:38px;cursor:pointer}
+.goto{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 10px 10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--leather-2)}
+.goto label{font-size:14px;color:var(--muted)}
+.goto span{display:flex;gap:6px}
+.goto input{width:72px;font:inherit;font-size:16px;text-align:center;background:var(--leather-3);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 6px}
+.goto button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:99px;padding:8px 16px;min-height:38px;background:var(--gold);color:#1a1408;cursor:pointer}
+.ix-map{display:inline-block;margin:12px 0 2px;font-size:14px;color:var(--gold-2);text-underline-offset:3px}
+.ix-ch{margin:18px 0 6px;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ix-ls{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ix-ls a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px;border-radius:10px;color:var(--ink);text-decoration:none}
+.ix-ls a:hover,.ix-ls a:focus-visible{background:rgba(216,183,101,.08);outline:none}
+.ix-ls b{font-family:var(--f-mono);font-size:12px;font-weight:400;color:var(--dim);text-align:right}
+.ix-ls span{min-width:0;font-size:15px;line-height:1.3}
+.ix-ls small{display:block;font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:2px}
+.ix-ls svg{width:18px;height:22px}
+.ix-ls .cur a{background:rgba(216,183,101,.14)}.ix-ls .cur b{color:var(--gold)}
+/* pagina o tasca appena raggiunta */
+.pg.flash,.pk.flash{animation:flash 1.8s ease}
+@keyframes flash{0%,30%{box-shadow:0 0 0 2px var(--gold),0 0 30px rgba(216,183,101,.35)}100%{box-shadow:0 0 0 2px transparent}}
+@media (prefers-reduced-motion:reduce){.vb,.vb-pr i{transition:none}.pg.flash,.pk.flash{animation:none;outline:2px solid var(--gold)}}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(5,10,7,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.lb-in{display:grid;grid-template-columns:minmax(0,auto) minmax(0,360px);gap:28px;align-items:center;max-width:960px;width:100%}
+.lb-art{position:relative;width:min(420px,78vw,calc((100svh - 260px)*.716));aspect-ratio:63/88;border-radius:14px;overflow:hidden;justify-self:center;background:var(--card);box-shadow:0 0 0 1px var(--gold),0 30px 70px rgba(0,0,0,.6)}
+.lb-art img,.lb-art svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lb-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.18),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 70%,rgba(255,255,255,.07))}
+.lb-txt{display:grid;gap:10px;min-width:0}
+.lb-txt h3{font-size:clamp(24px,5vw,34px)}
+.lb-set{font-family:var(--f-mono);font-size:13px;color:var(--gold)}
+.lb-note{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.lb-pos{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--muted);line-height:1.4;text-align:left}
+.lb-pos small{display:block;color:var(--dim);font-size:12.5px}
+.lb-mini{display:grid;grid-template-columns:repeat(3,9px);gap:3px;flex:none;padding:5px;border:1px solid var(--line);border-radius:5px}
+.lb-mini i{width:9px;height:12px;border-radius:2px;background:rgba(216,183,101,.16)}.lb-mini i.on{background:var(--gold)}
+.lb-tags{display:flex;gap:6px;flex-wrap:wrap}
+.lb-tags span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--gold-2)}
+.lb-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}
+.lb-nav{display:flex;gap:10px}
+.lb-nav button{font:inherit;font-size:14px;color:var(--ink);background:var(--leather-3);border:1px solid var(--line);border-radius:99px;padding:9px 16px;min-height:42px;cursor:pointer}
+.lb-nav button:disabled{opacity:.35}
+@media (max-width:760px){.lb-in{grid-template-columns:minmax(0,1fr);gap:16px}.lb-art{width:min(300px,64vw,calc((100svh - 330px)*.716))}.lb-txt{text-align:center;justify-items:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.spark{display:none}.pk,.goto{transition:none}}
+.mu{position:fixed;z-index:25;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(12px,env(safe-area-inset-right,0px));width:34px;height:34px;border-radius:50%;
+ border:1px solid rgba(216,183,101,.45);background:rgba(12,26,18,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;padding:0;opacity:.7;transition:opacity .2s ease}
+.mu:hover,.mu:focus-visible{opacity:1;outline:none;border-color:var(--gold)}
+.mu svg{width:14px;height:14px;display:block}
+.mu .eq rect{fill:var(--gold);transform-box:fill-box;transform-origin:bottom}
+.mu.on .eq rect{animation:eq 1s ease-in-out infinite}.mu.on .eq rect:nth-child(2){animation-delay:-.4s}.mu.on .eq rect:nth-child(3){animation-delay:-.7s}
+@keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.mu .pl{display:none}.mu.off .pl{display:block}.mu.off .eq{display:none}
+@media (prefers-reduced-motion:reduce){.mu.on .eq rect{animation:none}}
+.mu-pl{position:fixed;z-index:24;top:calc(env(safe-area-inset-top,0px) + 54px);right:max(12px,env(safe-area-inset-right,0px));width:min(290px,calc(100vw - 24px));border-radius:14px;overflow:hidden;
+ background:rgba(11,24,17,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5);transition:transform .3s ease,opacity .3s ease}
+.mu-pl.min{transform:translateX(calc(100% + 40px));opacity:0;pointer-events:none}
+.mu-hd{display:flex;align-items:center;gap:4px;padding:8px 8px 6px 14px;font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.mu-hd span{flex:1}
+.mu-hd button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;line-height:1;cursor:pointer;padding:0}
+.mu-ls{list-style:none;margin:0;padding:0 6px 6px;max-height:min(38vh,250px);overflow:auto}
+.mu-ls button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;width:100%;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+.mu-ls button:hover,.mu-ls button:focus-visible{background:rgba(216,183,101,.1)}
+.mu-ls button small{display:block;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mu-ls i{font-style:normal;color:var(--dim);font-family:var(--f-mono);font-size:11px;padding-top:2px}
+.mu-ls .cur button{background:rgba(216,183,101,.14)}.mu-ls .cur i{color:var(--gold)}
+.mu-em{padding:0 8px 8px}.mu-em iframe{display:block;border:0;border-radius:10px}
+.mu-em a{display:block;padding:10px;color:var(--gold-2);text-align:center}
+.foot{text-align:center;color:var(--dim);font-size:12.5px;padding:0 0 calc(110px + env(safe-area-inset-bottom,0px))}
+.foot a{color:var(--muted)}
+.stop.locked .stop-head{opacity:.8}.stop.locked .mono{color:#d8b765}.stop.locked p a{color:#d8b765}.ix-ls li.lk{opacity:.5}.jm-row.lk{opacity:.5}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
- <img src="avatar.png" alt="">
- <div class="kick">The Johto Journal</div>
- <h1>Johto, <em>revisited.</em></h1>
- <p class="lead">A new stop every Monday, from New Bark Town to the summit of Mt. Silver. The places, the cards, and the moments we only noticed years later.</p>
- <a class="ig" href="https://www.instagram.com/the.johto.journal/" target="_blank" rel="noopener">Follow @the.johto.journal</a>
- <div class="status" id="status"></div>
+<header class="cover" id="top">
+ <div class="frame" aria-hidden="true"></div>
+ <div class="cover-in">
+  <h1>JOHTO</h1>
+  <span class="jp">ジョウト地方</span>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="lead">Set the clock, say goodbye to Mom: fifty-six pages from New Bark Town to the snow on Mt. Silver.</p>
+  <div class="cta"><a class="btn gold" href="#intro">Leave home</a><a class="btn" href="#mappa">Open the map</a></div>
+ </div>
 </header>
-<ol class="route" id="route"></ol>
-<footer>Card images via <a href="https://tcgdex.dev" target="_blank" rel="noopener">TCGdex</a>. Artwork from <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>.</footer>
+
+<main class="wrap">
+ <section id="intro">
+  <div class="facts" id="facts"></div>
+  <p class="intro">Every spread is a place you have already been: the tall grass of Route 29, the swaying tower, Whitney's Miltank, the red Gyarados in the middle of the lake. All <em>one hundred Johto Pokémon</em> are here, the eight Gym Leaders, the League, the return to Kanto and, at the very end, the one waiting at the top. Where a place has no card of its own, there is a gold-on-green print. Stops open one at a time, as they are posted on <a href="https://www.instagram.com/the.johto.journal/" target="_blank" rel="noopener">@the.johto.journal</a>.</p>
+ </section>
+ <nav class="map" id="mappa" aria-label="The stops of the journey"></nav>
+ <div id="journey"></div>
+</main>
+
+<section class="band" id="medaglie"><div class="wrap">
+  <h2>Eight badges, one per city</h2>
+ <div class="medals" id="medals"></div>
+</div></section>
+
+<section class="end"><div class="wrap">
+ <span class="mono">Page 56 · Mt. Silver</span>
+ <h2>« … »</h2>
+ <p>At the top, someone has been waiting for years, and does not say a word.</p>
+ <div class="cta" style="margin-top:24px"><a class="btn" href="#top">Start again from New Bark Town</a></div>
+</div></section>
+<p class="foot">Card images: <a href="https://tcgdex.dev" target="_blank" rel="noopener">TCGdex</a> · <a href="https://www.instagram.com/the.johto.journal/" target="_blank" rel="noopener">@the.johto.journal</a></p>
+
+<button class="mu off" id="mu" type="button" aria-label="Play music" title="Music"><svg class="eq" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="2" width="3" height="11"/><rect x="5.5" y="2" width="3" height="11"/><rect x="10" y="2" width="3" height="11"/></svg><svg class="pl" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z" fill="#d8b765"/></svg></button>
+<div class="mu-pl min" id="mu-pl" role="dialog" aria-label="Johto lo-fi music"><div class="mu-hd"><span>Johto lo-fi</span><button type="button" id="mu-min" aria-label="Minimise the player">–</button><button type="button" id="mu-x" aria-label="Stop and close">×</button></div>
+ <ol class="mu-ls" id="mu-ls"></ol><div class="mu-em"><div id="mu-embed"></div></div></div>
+<nav class="vb hide" id="vb" aria-label="The journey">
+ <button type="button" class="vb-a" id="vb-prev" aria-label="Previous stop">‹</button>
+ <button type="button" class="vb-t" id="vb-t" aria-haspopup="dialog" aria-controls="ix"><span class="vb-k" id="vb-k"></span><span class="vb-name" id="vb-name">Index</span><svg class="vb-ch" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+ <button type="button" class="vb-a" id="vb-next" aria-label="Next stop">›</button>
+ <span class="vb-pr" aria-hidden="true"><i id="vb-pr"></i></span>
+</nav>
+<div class="ix" id="ix" role="dialog" aria-modal="true" aria-labelledby="ix-h" hidden>
+ <div class="ix-in">
+  <div class="ix-hd"><h2 id="ix-h">Index</h2><button type="button" id="ix-x">Close</button></div>
+  <form class="goto" id="goto" autocomplete="off"><label for="goto-n">Go to page</label><span><input id="goto-n" type="number" inputmode="numeric" min="1" max="56" placeholder="1–56" aria-label="Page number"><button type="submit">Go</button></span></form>
+  <a class="ix-map" href="#mappa" data-ixgo>Map of Johto</a>
+  <div id="ix-list"></div>
+ </div>
 </div>
-<div id="lb" hidden><img alt=""><div class="cap"></div></div>
-<script src="stops.js"></script>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-name" hidden>
+ <button class="lb-x" id="lb-x">Close</button>
+ <div class="lb-in">
+  <div class="lb-art" id="lb-art"></div>
+  <div class="lb-txt">
+   <span class="mono" id="lb-k"></span>
+   <h3 id="lb-name"></h3>
+   <span class="lb-set" id="lb-set"></span>
+   <div class="lb-tags" id="lb-tags"></div>
+   <p class="lb-note" id="lb-note"></p>
+   <span class="lb-pos" id="lb-pos"></span>
+   <div class="lb-nav"><button id="lb-prev">‹ Previous</button><button id="lb-next">Next ›</button></div>
+  </div>
+ </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="collezione.js"></script>
+<script src="arte.js"></script>
+<script src="journal.js"></script>
 <script>
-const PREVIEW=/[?&]preview\b/.test(location.search),NOW=new Date();
-const ART=n=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${n}.png`;
-const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
-const isOpen=s=>PREVIEW||new Date(s.open)<=NOW;
-const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const META={};
-async function cardInfo(r){const k=r.set+'-'+r.lid;if(META[k])return META[k];
- try{const j=await fetch(`https://api.tcgdex.net/v2/en/cards/${encodeURIComponent(k)}`).then(x=>x.ok?x.json():null);META[k]=j||{};}catch(e){META[k]={}}return META[k]}
-function imgUrl(c,q){const r=c.r;if(!r||!r.set)return '';if(r.serie)return `https://assets.tcgdex.net/en/${r.serie}/${r.set}/${encodeURIComponent(r.lid)}/${q}.webp`;return ''}
-function render(){
- const openN=STOPS.filter(isOpen).length,next=STOPS.find(s=>!isOpen(s));
- document.getElementById('status').innerHTML=openN?`<span><b>${openN}</b> of ${STOPS.length} stops open</span><span>${next?'Next: '+esc(next.title)+', '+fmt(new Date(next.open)):'The journey is complete'}</span>`
-  :`<span>The journey starts soon</span><span>First stop: <b>${fmt(new Date(STOPS[0].open))}</b></span>`;
- document.getElementById('route').innerHTML=STOPS.map((s,i)=>{const o=isOpen(s);
-  return `<li class="stop ${o?'open':'locked'}" data-i="${i}"><button class="row" ${o?'':'disabled'} aria-expanded="false">
-   <span class="dot">${s.art?`<img src="${ART(s.art)}" alt="" loading="lazy">`:''}</span>
-   <span class="meta"><span class="kick">${esc(s.place)}</span><h2>${esc(s.title)}</h2><div class="when">${o?'Open':'Opens '+fmt(new Date(s.open))}</div></span>
-   ${o?'<span class="chev" aria-hidden="true">›</span>':''}</button><div class="detail"></div></li>`}).join('');
-}
-function openStop(li){const s=STOPS[li.dataset.i],d=li.querySelector('.detail');
- if(!d.innerHTML){d.innerHTML=`${s.jp?`<div class="jp">${esc(s.jp)}</div>`:''}${s.desc?`<p>${esc(s.desc)}</p>`:''}
-  <div class="cards">${s.cards.map((c,j)=>{const u=imgUrl(c,'low');return `<button class="card" data-j="${j}" aria-label="${esc(c.s)}">${u?`<img src="${u}" alt="${esc(c.s)}" loading="lazy">`:''}</button>`}).join('')}</div>
-  ${s.posts.length?`<div class="posts">${s.posts.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label||'See the post')} ↗</a>`).join('')}</div>`:''}`;
-  s.cards.forEach((c,j)=>{if(!imgUrl(c,'low')&&c.r&&c.r.set)cardInfo(c.r).then(m=>{if(m.image){c.img=m.image;const b=d.querySelector(`[data-j="${j}"]`);b.innerHTML=`<img src="${m.image}/low.webp" alt="${esc(m.name||c.s)}" loading="lazy">`}})})}
- li.classList.toggle('expanded');li.querySelector('.row').setAttribute('aria-expanded',li.classList.contains('expanded'))}
-document.addEventListener('click',async e=>{const card=e.target.closest('.card');
- if(card){const s=STOPS[card.closest('.stop').dataset.i],c=s.cards[card.dataset.j],lb=document.getElementById('lb');
-  lb.querySelector('img').src=c.img?c.img+'/high.webp':imgUrl(c,'high');lb.querySelector('.cap').innerHTML=`<b>&nbsp;</b>${esc(c.s)}`;lb.hidden=false;
-  const m=c.r&&c.r.set?await cardInfo(c.r):{};lb.querySelector('.cap').innerHTML=`<b>${esc(m.name||'')}</b>${esc((m.set&&m.set.name)||c.s.replace(/\s\S+$/,''))} · ${esc(c.s.split(' ').pop())}${m.illustrator?' · Illus. '+esc(m.illustrator):''}`;return}
- if(e.target.closest('#lb')){document.getElementById('lb').hidden=true;return}
- const row=e.target.closest('.row');if(row&&!row.disabled)openStop(row.closest('.stop'))});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').hidden=true});
-render();
+"use strict";
+const D=window.COLLEZIONE;
+const J=window.JOURNAL||{unlock:{},stops:{},pockets:{}};const PREVIEW=/[?&]preview\b/.test(location.search);
+const OPEN=id=>PREVIEW||!!(J.unlock[id]&&Date.parse(J.unlock[id].at)<=Date.now());
+D.tappe.forEach(t=>{const e=J.stops[t.id]||{};t.title=e.title||t.title;t.desc=e.desc||"";t.pages.forEach(p=>{p.h=(e.pages||{})[p.n]||""})});
+const BADGE={Zefiro:"Zephyr",Alveare:"Hive",Piana:"Plain",Nebbia:"Fog",Tempesta:"Storm",Minerale:"Mineral",Gelo:"Glacier",Levante:"Rising"};
+const EN_PL={"Borgo Foglianova": "New Bark Town", "Fiorpescopoli": "Cherrygrove", "Violapoli": "Violet", "Rovine d'Alfa": "Ruins of Alph", "Azalina": "Azalea", "Grotta di Mezzo": "Union Cave", "Bosco di Lecci": "Ilex Forest", "Fiordoropoli": "Goldenrod", "Parco Nazionale": "National Park", "Amarantopoli": "Ecruteak", "Olivinopoli": "Olivine", "Fiorlisopoli": "Cianwood", "Isole Vorticose": "Whirl Islands", "Zona Safari": "Safari Zone", "Lago d'Ira": "Lake of Rage", "Mogania": "Mahogany", "Via Gelata": "Ice Path", "Ebanopoli": "Blackthorn", "Grotta Scura": "Dark Cave", "Via Vittoria": "Victory Road", "Altopiano Blu": "Indigo Plateau", "Monte Argento": "Mt. Silver", "Kanto": "Kanto"};const enPl=n=>EN_PL[n]||n;
+const EN_ART=Object.assign({"Torre Campana":"Bell Tower","Torre Campana al tramonto":"Bell Tower at Dusk","Faro di Olivinopoli":"Olivine Lighthouse","Laboratorio di Elm":"Elm's Lab","Il rivale Silver":"Silver, the Rival","COLLEZIONE · 24 PAGINE":"56 PAGES · 504 POCKETS","CAPOPALESTRA":"GYM LEADER","PERSONAGGIO":"CHARACTER","RIVALE":"RIVAL","Borgo Foglianova":"New Bark"},EN_PL);
+function enArt(root){(root||document).querySelectorAll("svg text,svg tspan").forEach(t=>{if(t.children.length)return;const v=t.textContent.trim();if(EN_ART[v])t.textContent=EN_ART[v]})}
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const TAGL={pers:"personaggio"};
+const itName=n=>n.replace(/ · (alto|basso)$/,"");
+const setIt=s=>s;
+// tutte le tasche, con il contenuto di partenza; i cambi arrivano dal database
+const POCKETS=[],BYID={},BASE={};
+D.tappe.forEach((t,ti)=>t.pages.forEach(pg=>pg.s.forEach((x,i)=>{const o={id:pg.n+"-"+i,page:pg.n,pageTitle:pg.h,tappa:ti,t:x.t,n:x.n,s:x.s,note:x.note||"",f:x.f||[],img:""};POCKETS.push(o);BYID[o.id]=o;BASE[o.id]={...o}})));
+let MODS={},UPS={};const UPIMG={};
+function apply(){POCKETS.forEach(x=>{const m=MODS[x.id]&&MODS[x.id].n?MODS[x.id]:null,b=m||BASE[x.id];x.t=b.t==="p"?"p":"c";x.n=b.n;x.s=b.s||"";x.note=b.note||"";x.f=(b.f||[]).slice();x.img=m&&m.img||"";x.consiglio="";const P=J.pockets[x.id];x.en=P&&P.it===x.n&&P.n||x.n;x.note=P&&P.it===x.n&&P.note||"";if(/^Medaglia /.test(x.n)){const b=x.n.slice(9);x.en=(BADGE[b]||b)+" Badge"}})}
+// immagini: scelta o caricata > immagine della carta > TCGdex dal set > illustrazione
+const TCG={"Fossil":"base/base3","Neo Genesis":"neo/neo1","Neo Discovery":"neo/neo2","Neo Revelation":"neo/neo3","Neo Destiny":"neo/neo4","Expedition":"ecard/ecard1","Aquapolis":"ecard/ecard2","Legends Awakened":"dp/dp6","HeartGold SoulSilver":"hgss/hgss1","Unleashed":"hgss/hgss2","Undaunted":"hgss/hgss3","Triumphant":"hgss/hgss4","Call of Legends":"col/col1","XY Promo":"xy/xyp","Lost Thunder":"sm/sm8","Team Up":"sm/sm9","Dragon Majesty":"sm/sm7.5","Unbroken Bonds":"sm/sm10","Cosmic Eclipse":"sm/sm12","Battle Styles":"swsh/swsh5","Brilliant Stars":"swsh/swsh9","Astral Radiance":"swsh/swsh10","Lost Origin":"swsh/swsh11","Silver Tempest":"swsh/swsh12","Crown Zenith":"swsh/swsh12.5","Paldea Evolved":"sv/sv02","Obsidian Flames":"sv/sv03","Paradox Rift":"sv/sv04","Temporal Forces":"sv/sv05","Shrouded Fable":"sv/sv06.5","Stellar Crown":"sv/sv07","Surging Sparks":"sv/sv08","Journey Together":"sv/sv09","Destined Rivals":"sv/sv10","Mega Evolution":"me/me01","Ascended Heroes":"me/me02.5","30th Celebration":"me/30th"};
+const parseSet=s=>{const [main,...rest]=String(s).split(" · ");const m=main.match(/^(.*?)\s+(\S*\d\S*|ONE)$/);return{set:m?m[1]:main,num:m?m[2]:"",variant:rest.join(" · ")}};
+function cardUrl(x,q){const v=UPS[x.id];const F=(b)=>/assets\.tcgdex\.net/.test(b)?b+"/"+q+".webp":b;if(typeof v==="string"&&v.startsWith("url:"))return F(v.slice(4));if(x.img)return F(x.img);if(x.t!=="c")return"";
+ const p=parseSet(x.s);if(!TCG[p.set])return"";const path=TCG[p.set];return `https://assets.tcgdex.net/en/${path}/${encodeURIComponent(p.num.split("/")[0])}/${q}.webp`}
+function upKey(x){const v=UPS[x.id];if(!v||typeof v==="string"&&v.startsWith("url:"))return null;return typeof v==="string"&&v.startsWith("doc:")?v.slice(4):x.id}
+function visual(x,q){const k=upKey(x);if(k)return `<img alt="" data-up="${esc(k)}"${UPIMG[k]?` src="${UPIMG[k]}"`:""}>`;
+ const u=cardUrl(x,q);if(u)return `<img alt="" loading="lazy" decoding="async" src="${esc(u)}" onerror="imgFail(this)">`;
+ if(x.t==="p")return art(x);const e=era(x);const p=parseSet(x.s);return `<span class="ph" style="--era:${e.c}"><b>${esc(itName(x.en||x.n))}</b><small>${esc(setIt(p.set))} ${esc(p.num)}</small></span>`}
+function imgFail(i){if(/assets\.tcgdex\.net\/it\//.test(i.src)){i.src=i.src.replace("/it/","/en/");return}const x=BYID[i.closest("[data-id]")&&i.closest("[data-id]").dataset.id];
+ if(x){const t=document.createElement("span");t.innerHTML=x.t==="p"?art(x):`<span class="ph" style="--era:${era(x).c}"><b>${esc(itName(x.en||x.n))}</b></span>`;i.replaceWith(...t.childNodes)}else i.remove()}
+const pocket=x=>`<button class="pk" data-id="${x.id}" aria-label="${esc(itName(x.en||x.n))}, page ${x.page}">${visual(x,"low")}</button>`;
+
+// ---- costruzione del racconto ----
+const ROMAN=["I","II","III","IV","V","VI","VII","VIII"];
+const CH_V=["The wind in New Bark Town","Eight cities, eight badges","The road to the Plateau","After the credits"];
+const MEDAL_PAGE={};(D.medaglie||[]).forEach(([nm,pg])=>MEDAL_PAGE[pg]=nm);
+function pagesLabel(t){const ns=t.pages.map(p=>p.n);return ns.length>1?`pp. ${ns[0]}–${ns[ns.length-1]}`:`p. ${ns[0]}`}
+function buildStatic(){const cards=POCKETS.filter(x=>x.t==="c").length,prints=POCKETS.length-cards;
+ document.getElementById("facts").innerHTML=[[D.tappe.length,"stops"],[56,"pages"],[POCKETS.length,"pockets"],[cards,"cards"],[prints,"original prints"],[(D.medaglie||[]).length,"badges"]].map(([n,l])=>`<div class="fact"><b>${n}</b><span>${l}</span></div>`).join("");
+ const ix={};D.tappe.forEach((t,i)=>ix[t.id]=i);
+ document.getElementById("mappa").innerHTML=`${mappa()}`;
+ // indice: le tappe per capitolo, con pagine e medaglia
+ document.getElementById("ix-list").innerHTML=D.capitoli.map(([title,ids],ci)=>`<h3 class="ix-ch">${ROMAN[ci]} · ${esc(CH_V[ci]||title)}</h3><ol class="ix-ls">${ids.filter(id=>id in ix).map(id=>{const t=D.tappe[ix[id]],med=t.pages.map(p=>MEDAL_PAGE[p.n]).find(Boolean);
+  return `<li data-t="${t.id}" class="${OPEN(t.id)?"":"lk"}"><a href="#t-${t.id}" data-ixgo><b>${ix[id]+1}</b><span>${esc(t.title)}<small>${OPEN(t.id)?pagesLabel(t):"Coming soon"}</small></span>${med?`<svg viewBox="0 0 63 76" aria-label="${esc(BADGE[med]||med)} Badge">${medal(med)}</svg>`:""}</a></li>`}).join("")}</ol>`).join("")}
+function buildJourney(){const ix={};D.tappe.forEach((t,i)=>ix[t.id]=i);let h="";
+ D.capitoli.forEach(([title,ids],ci)=>{h+=`<header class="chapter reveal"><span class="num">${ROMAN[ci]}</span><h2>${esc(CH_V[ci]||title)}</h2><div class="rule"></div></header>`;
+  ids.filter(id=>id in ix).forEach(id=>{const ti=ix[id],t=D.tappe[ti];if(!OPEN(t.id)){h+=`<section class="stop locked reveal" id="t-${t.id}"><div class="stop-head"><span class="stop-n">${ti+1}</span><span class="mono">Coming soon</span><h3>${esc(t.title)}</h3><span class="jp">${esc(t.jp||"")}</span><p>This stop opens with its post on <a href="https://www.instagram.com/the.johto.journal/" target="_blank" rel="noopener">@the.johto.journal</a>.</p></div></section>`;return}const pages=t.pages.length===1?(ti===0?[null,t.pages[0]]:[t.pages[0],null]):t.pages;
+   const med=t.pages.map(p=>MEDAL_PAGE[p.n]).find(Boolean);
+   h+=`<section class="stop reveal" id="t-${t.id}"><div class="stop-head"><span class="stop-n">${ti+1}</span><span class="mono">${pagesLabel(t)}</span><h3>${esc(t.title)}</h3><span class="jp">${esc(t.jp||"")}</span>${med?`<span class="medal-chip"><svg viewBox="0 0 63 76" aria-hidden="true">${medal(med)}</svg>${esc(BADGE[med]||med)} Badge</span>`:""}<p>${esc(t.desc||"")}</p></div>
+    <div class="book">${pages.map(pg=>pg?`<div class="pg" data-pg="${pg.n}"><div class="pg-h"><span>${esc(pg.h)}</span><span>p. ${pg.n}</span></div>${POCKETS.filter(x=>x.page===pg.n).map(pocket).join("")}</div>`:'<div class="pg empty"></div>').join("")}</div></section>`})});
+ document.getElementById("journey").innerHTML=h;
+ document.getElementById("medals").innerHTML=POCKETS.filter(x=>/^Medaglia /.test(x.n)&&OPEN(D.tappe[x.tappa].id)).map(pocket).join("");document.getElementById("medaglie").hidden=!document.getElementById("medals").children.length;
+ enArt(document.getElementById("journey"));enArt(document.getElementById("medals"));observe()}
+
+
+// ---- La carta del viaggio: la mappa di Johto della seconda generazione, ridisegnata in oro su verde ----
+// Disposizione presa dalla mappa del Pokégear (Oro, Argento, Cristallo); a destra il riquadro di Kanto
+const TOWNS=[["Olivinopoli",115,190,115,220],["Amarantopoli",220,140,220,168],["Mogania",350,140,350,190],["Ebanopoli",430,140,430,190],["Violapoli",272,190,262,216],["Fiordoropoli",167,297,190,302,"start"],["Azalina",220,403,220,432],["Fiorpescopoli",330,323,345,306,"start"],["Borgo Foglianova",457,323,457,358],["Fiorlisopoli",60,323,60,377]];
+const SPOTS=[[285,140]];
+// [nome, x, y, tipo, tappe]: città (quadrato) o luogo (punto); sono loro i pulsanti della mappa
+const PLACES2=[["Borgo Foglianova",457,323,"t",["frontespizio","foglianova","partenza"]],["Fiorpescopoli",330,323,"t",["percorsi-29-32","luce-ombra"]],["Violapoli",272,190,"t",["violapoli"]],
+ ["Rovine d'Alfa",245,245,"s",["alfa"]],["Azalina",220,403,"t",["azalina"]],["Grotta di Mezzo",272,403,"s",["azalina"]],["Bosco di Lecci",168,352,"s",["lecci"]],["Fiordoropoli",167,297,"t",["fiordoropoli"]],
+ ["Parco Nazionale",168,192,"s",["percorsi-35-36"]],["Amarantopoli",220,140,"t",["amarantopoli","torre-bruciata","ho-oh"]],["Olivinopoli",115,190,"t",["olivinopoli","faro"]],["Fiorlisopoli",60,323,"t",["fiorlisopoli"]],
+ ["Isole Vorticose",92,300,"s",["vorticose"]],["Zona Safari",30,288,"s",["hgss"]],["Lago d'Ira",350,87,"s",["lago"]],["Mogania",350,140,"t",["mogania","lago"]],["Via Gelata",430,113,"s",["mogania"]],
+ ["Ebanopoli",430,140,"t",["ebanopoli"]],["Grotta Scura",483,218,"s",["vittoria"]],["Via Vittoria",545,250,"s",["vittoria"]],["Altopiano Blu",571,124,"t",["superquattro-1","superquattro-2","campione"]],
+ ["Monte Argento",571,62,"s",["monte-argento","vetta"]],["Kanto",571,300,"t",["kanto"]]];
+const ROADS2=[[105,140,440,140],[105,140,105,190,115,190],[220,140,220,190],[168,190,290,190],[168,190,168,403,220,403],[290,190,290,403,220,403],[290,215,330,215,330,323],[330,323,502,323],[405,140,405,323],[350,140,350,87],[430,140,430,113],[405,218,483,218],[60,323,60,300]];
+const SEA_W=[[18,205],[60,200],[95,205],[98,250],[122,258],[140,300],[150,335],[150,447],[18,447]];
+const ISL=[[18,282],[46,278],[76,295],[80,338],[56,356],[18,352]];
+const SEA_SE=[[290,346],[352,342],[400,346],[502,342],[502,447],[290,447]];
+const LAKE=[[322,75],[385,68],[378,98],[328,102]];
+const MOUNTS=[[[18,18],[185,18],[185,55],[150,70],[140,105],[95,118],[70,150],[18,150]],[[380,18],[502,18],[502,95],[470,100],[455,70],[400,60],[390,40]],[[470,172],[502,166],[502,300],[476,300],[466,240]],[[205,215],[262,212],[268,282],[240,286],[212,256]],[[255,152],[320,150],[318,178],[262,180]]];
+const GYMS=new Set(["violapoli","azalina","fiordoropoli","amarantopoli","faro","fiorlisopoli","mogania","ebanopoli"]);
+const pts=a=>a.map(p=>p.join(",")).join(" ");
+function mappa(){const roads=ROADS2.map(r=>{let d=`M${r[0]},${r[1]}`;for(let i=2;i<r.length;i+=2)d+=`L${r[i]},${r[i+1]}`;return d}).join("");
+ return `<div class="jm" id="jm"><svg viewBox="0 0 646 465" role="group" aria-label="Map of Johto: tap a stop">
+  <defs><pattern id="jm-sea" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#0a1610"/><line x1="0" y1="0" x2="0" y2="9" stroke="#d8b765" stroke-opacity=".28" stroke-width="2.4"/></pattern>
+   <pattern id="jm-mt" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="7" height="7" fill="#24331b"/><line x1="0" y1="0" x2="0" y2="7" stroke="#d8b765" stroke-opacity=".12" stroke-width="1.2"/></pattern></defs>
+  <rect x="6" y="6" width="504" height="453" rx="10" fill="#0b1811" stroke="#d8b765" stroke-width="2"/>
+  <rect x="18" y="18" width="484" height="429" fill="#1b3526"/>
+  ${MOUNTS.map(m=>`<polygon points="${pts(m)}" fill="url(#jm-mt)"/>`).join("")}
+  <polygon points="${pts(SEA_W)}" fill="url(#jm-sea)"/><polygon points="${pts(SEA_SE)}" fill="url(#jm-sea)"/><polygon points="${pts(LAKE)}" fill="url(#jm-sea)"/>
+  <polygon points="${pts(ISL)}" fill="#1b3526"/>
+  <g fill="#1b3526"><rect x="80" y="288" width="12" height="9"/><rect x="98" y="306" width="10" height="8"/><rect x="78" y="312" width="8" height="7"/></g>
+  <path d="${roads}" fill="none" stroke="#d8b765" stroke-opacity=".3" stroke-width="16" stroke-linejoin="miter" stroke-linecap="square"/>
+  <path d="${roads}" fill="none" stroke="#f3dfa2" stroke-opacity=".55" stroke-width="1" stroke-dasharray="2 5"/>
+  <path d="M60,330Q78,300 92,300T112,212" fill="none" stroke="#d8b765" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <rect x="18" y="18" width="484" height="429" fill="none" stroke="#d8b765" stroke-opacity=".5" stroke-width="1"/>
+  ${SPOTS.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#d8b765"/>`).join("")}
+
+  ${TOWNS.map(([n,x,y,lx,ly,an])=>`<text class="lbl" x="${lx}" y="${ly}" text-anchor="${an||"middle"}">${esc(enPl(n))}</text>`).join("")}
+  <text class="lbl" x="350" y="58" text-anchor="middle">Lake of Rage</text>
+  <g><rect x="414" y="420" width="82" height="22" fill="#0b1811" stroke="#d8b765" stroke-width="1"/><text class="lbl k" x="455" y="435" text-anchor="middle" style="fill:#d8b765">JOHTO</text></g>
+  <rect x="522" y="6" width="118" height="453" rx="10" fill="#0b1811" stroke="#d8b765" stroke-width="2"/>
+  <rect x="532" y="18" width="98" height="429" fill="#1b3526"/>
+  <polygon points="532,18 630,18 630,90 600,96 560,84 532,92" fill="url(#jm-mt)"/>
+  <polygon points="532,380 630,370 630,447 532,447" fill="url(#jm-sea)"/>
+  <path d="M502,323H545V200H571V124M571,124V62M545,240H571V300" fill="none" stroke="#d8b765" stroke-opacity=".3" stroke-width="12" stroke-linecap="square"/>
+<text class="lbl" x="571" y="156" text-anchor="middle">Indigo Plateau</text><text class="lbl" x="571" y="30" text-anchor="middle">Mt. Silver</text><text class="lbl" x="571" y="330" text-anchor="middle">Kanto</text>
+  <text class="lbl" x="590" y="276" text-anchor="middle" style="font-size:9.5px">Victory Road</text>
+  <g><rect x="538" y="420" width="88" height="22" fill="#0b1811" stroke="#d8b765" stroke-width="1"/><text class="lbl k" x="582" y="435" text-anchor="middle" style="fill:#d8b765">KANTO</text></g>
+  ${places()}</svg>
+  <div class="jm-card" id="jm-card" aria-live="polite"></div>
+</div>`}
+function places(){return PLACES2.map(([n,x,y,k,ids],i)=>{const t=k==="t";return `<g class="pl ${t?"town":"spot"}" data-pl="${i}" tabindex="0" role="button" aria-label="${esc(enPl(n))}">
+  <rect x="${x-17}" y="${y-17}" width="34" height="34" fill="transparent"/>${t?`<rect class="sel" x="${x-16}" y="${y-16}" width="32" height="32"/><rect class="ic" x="${x-11}" y="${y-11}" width="22" height="22"/><rect x="${x-5}" y="${y-5}" width="10" height="10" fill="#3b2c0c"/>`
+  :`<circle class="sel" cx="${x}" cy="${y}" r="12"/><circle class="ic" cx="${x}" cy="${y}" r="6.5"/>`}</g>`}).join("")}
+let jmCur=0;const PL_ORDER=PLACES2.map((p,i)=>i).sort((a,b)=>{const f=i=>Math.min(...PLACES2[i][4].map(id=>D.tappe.findIndex(t=>t.id===id)));return f(a)-f(b)});
+function jmSelect(i,go){const P=PLACES2[i];if(!P)return;jmCur=i;document.querySelectorAll(".jm .pl").forEach(g=>g.classList.toggle("on",+g.dataset.pl===i));
+ const ix={};D.tappe.forEach((t,k)=>ix[t.id]=k);const ts=P[4].filter(id=>id in ix).map(id=>[ix[id],D.tappe[ix[id]]]).sort((a,b)=>a[0]-b[0]);
+ const pp=ts.flatMap(([,t])=>t.pages.map(p=>p.n)),pos=PL_ORDER.indexOf(i);
+ const one=ts.length===1&&OPEN(ts[0][1].id)?String(ts[0][1].desc||"").split(/(?<=[.!?])\s/)[0]:"";
+ document.getElementById("jm-card").innerHTML=`<span class="n">${P[3]==="t"?"■":"●"}</span><span class="mono">${pp.length>1?`pp. ${Math.min(...pp)}–${Math.max(...pp)}`:`p. ${pp[0]}`} · ${ts.length===1?"one stop":ts.length+" stops"}</span><h3>${esc(enPl(P[0]))}</h3>
+  ${one?`<p style="grid-column:2">${esc(one)}</p>`:""}
+  <div class="jm-rows">${ts.map(([k,t])=>`<a class="jm-row${OPEN(t.id)?"":" lk"}" href="#t-${t.id}"><b>${k+1}</b><span>${esc(t.title)}<small>${OPEN(t.id)?pagesLabel(t):"Coming soon"}</small></span><i>→</i></a>`).join("")}</div>
+  <div class="jm-acts"><button class="btn" data-jm="-1" ${pos>0?"":"disabled"} aria-label="Previous place">‹</button><button class="btn" data-jm="1" ${pos<PL_ORDER.length-1?"":"disabled"} aria-label="Next place">›</button><span class="sp"></span></div>`;
+ try{localStorage.setItem("jj-viaggio-jm2",i)}catch(e){}if(go){const a=document.querySelector("#jm-card .jm-row");a&&a.focus()}}
+document.addEventListener("click",e=>{const g=e.target.closest(".jm .pl");if(g){jmSelect(+g.dataset.pl);return}const b=e.target.closest("[data-jm]");if(b){const pos=PL_ORDER.indexOf(jmCur)+ +b.dataset.jm;if(pos>=0&&pos<PL_ORDER.length)jmSelect(PL_ORDER[pos])}});
+document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".jm .pl");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();jmSelect(+g.dataset.pl,true)}});
+
+// ---- comparsa dolce e immagini caricate quando servono ----
+let DB=null;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io2.unobserve(e.target);loadUp(e.target.dataset.up)}}),{rootMargin:"800px"});
+function observe(){document.querySelectorAll(".reveal:not(.in)").forEach(el=>io.observe(el));document.querySelectorAll("img[data-up]:not([src])").forEach(i=>io2.observe(i))}
+async function loadUp(k){if(!DB||UPIMG[k]===0)return;if(!UPIMG[k]){UPIMG[k]=0;try{const s=await DB.doc("stampe/"+k).get();const d=s.exists?s.data():null;if(d&&d.img)UPIMG[k]=d.img;else{delete UPIMG[k];return}}catch(e){delete UPIMG[k];return}}
+ document.querySelectorAll(`img[data-up="${CSS.escape(k)}"]`).forEach(i=>i.src=UPIMG[k])}
+
+// ---- lightbox: la storia di ogni carta ----
+let LB=[],LBi=0,lastFocus=null;const lb=document.getElementById("lb");
+function openLb(id,scope){lastFocus=document.activeElement;LB=scope;LBi=Math.max(0,LB.indexOf(id));paintLb();lb.hidden=false;document.body.style.overflow="hidden";document.getElementById("lb-x").focus()}
+function paintLb(){const x=BYID[LB[LBi]],p=parseSet(x.s),r=Math.floor(+x.id.split("-")[1]/3)+1,c=+x.id.split("-")[1]%3+1;
+ const k=upKey(x);document.getElementById("lb-art").innerHTML=k?`<img alt="" data-up="${esc(k)}"${UPIMG[k]?` src="${UPIMG[k]}"`:""}>`:(cardUrl(x,"high")?`<img alt="" src="${esc(cardUrl(x,"high"))}" onerror="imgFail(this)">`:visual(x,"high"));if(k)loadUp(k);
+ document.getElementById("lb-art").dataset.id=x.id;enArt(document.getElementById("lb-art"));
+ document.getElementById("lb-k").textContent=(x.t==="p"?"Gold-on-green print":"Card")+" · "+D.tappe[x.tappa].title;
+ document.getElementById("lb-name").textContent=itName(x.en||x.n);
+ document.getElementById("lb-set").textContent=x.t==="p"?"":`${setIt(p.set)}${p.num?" · "+p.num:""}${p.variant?" · "+p.variant:""}`;
+ document.getElementById("lb-tags").innerHTML=x.f.filter(f=>f==="pers").map(()=>`<span>A face of Johto</span>`).join("");
+ const note=x.note||"";document.getElementById("lb-note").textContent=note;document.getElementById("lb-note").hidden=!note;
+ const ci=+x.id.split("-")[1];document.getElementById("lb-pos").innerHTML=`<span class="lb-mini" aria-hidden="true">${Array.from({length:9},(_,k)=>`<i${k===ci?' class="on"':""}></i>`).join("")}</span><span>Page ${x.page} · row ${r}, column ${c}<small>${esc(x.pageTitle)}</small></span>`;
+ const nx=BYID[LB[LBi+1]];if(nx&&!upKey(nx)){const u=cardUrl(nx,"high");if(u)new Image().src=u}
+ document.getElementById("lb-prev").disabled=LBi===0;document.getElementById("lb-next").disabled=LBi===LB.length-1}
+function closeLb(){lb.hidden=true;document.body.style.overflow="";const el=document.querySelector(`#journey .pk[data-id="${LB[LBi]}"],.medals .pk[data-id="${LB[LBi]}"]`);
+ // se hai sfogliato fino a un'altra pagina, il binder ti segue fin lì
+ if(el&&el!==lastFocus){const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)el.scrollIntoView({block:"center",behavior:"auto"});el.focus({preventScroll:true});flash(el)}else lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
+document.addEventListener("click",e=>{const b=e.target.closest(".pk");if(!b)return;const sc=b.closest("#journey,.medals");const scope=[...(sc||document).querySelectorAll(".pk")].map(z=>z.dataset.id);openLb(b.dataset.id,scope)});
+document.getElementById("lb-x").onclick=closeLb;lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
+document.getElementById("lb-prev").onclick=()=>{if(LBi>0){LBi--;paintLb()}};document.getElementById("lb-next").onclick=()=>{if(LBi<LB.length-1){LBi++;paintLb()}};
+document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")closeLb();else if(e.key==="ArrowRight")document.getElementById("lb-next").click();else if(e.key==="ArrowLeft")document.getElementById("lb-prev").click()});
+let sx=null;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)document.getElementById(dx<0?"lb-next":"lb-prev").click()});
+
+// ---- Barra del viaggio: tappa corrente, ‹ ›, indice ----
+const SMOOTH=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+const vb=document.getElementById("vb"),ixEl=document.getElementById("ix");let vbCur=-2,vbRaf=0;
+const stops=()=>[...document.querySelectorAll("#journey .stop")];
+const tappaOf=el=>D.tappe.find(t=>"t-"+t.id===el.id);
+function flash(el){if(!el)return;el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1900)}
+function paintVb(){vbRaf=0;const els=stops(),line=innerHeight*.35;let c=-1;
+ for(let i=0;i<els.length;i++){if(els[i].getBoundingClientRect().top<=line)c=i;else break}
+ if(c===vbCur)return;vbCur=c;const t=c>=0?tappaOf(els[c]):null;
+ document.getElementById("vb-k").textContent=t?pagesLabel(t):"";document.getElementById("vb-name").textContent=t?t.title:"Index";
+ document.getElementById("vb-t").setAttribute("aria-label",(t?`${t.title}, ${pagesLabel(t)}. `:"")+"Open the index");
+ document.getElementById("vb-prev").disabled=c<0;document.getElementById("vb-next").disabled=c>=els.length-1;
+ document.getElementById("vb-pr").style.width=((c+1)/els.length*100)+"%"}
+addEventListener("scroll",()=>{if(!vbRaf)vbRaf=requestAnimationFrame(paintVb)},{passive:true});addEventListener("resize",()=>{vbCur=-2;paintVb()});
+new IntersectionObserver(es=>vb.classList.toggle("hide",es[0].isIntersecting),{threshold:.35}).observe(document.getElementById("top"));
+function goStop(i){const els=stops();const el=i<0?document.getElementById("mappa"):els[i];if(!el)return;el.scrollIntoView({behavior:SMOOTH()});history.replaceState(null,"","#"+el.id)}
+document.getElementById("vb-prev").onclick=()=>goStop(vbCur-1);document.getElementById("vb-next").onclick=()=>goStop(vbCur+1);
+// indice
+let ixLast=null;
+function openIx(){ixLast=document.activeElement;ixEl.hidden=false;document.body.style.overflow="hidden";const id=vbCur>=0?stops()[vbCur].id.slice(2):"";
+ ixEl.querySelectorAll(".ix-ls li").forEach(li=>li.classList.toggle("cur",li.dataset.t===id));const cur=ixEl.querySelector(".ix-ls .cur");
+ ixEl.querySelector(".ix-in").scrollTop=0;if(cur)cur.scrollIntoView({block:"center"});document.getElementById("ix-x").focus({preventScroll:true})}
+function closeIx(back){ixEl.hidden=true;document.body.style.overflow="";if(back&&ixLast&&ixLast.focus)ixLast.focus({preventScroll:true})}
+document.getElementById("vb-t").onclick=openIx;document.getElementById("ix-x").onclick=()=>closeIx(true);
+ixEl.addEventListener("click",e=>{if(e.target===ixEl)closeIx(true);else if(e.target.closest("[data-ixgo]"))closeIx(false)});
+document.addEventListener("keydown",e=>{if(!ixEl.hidden&&e.key==="Escape")closeIx(true)});
+// «Vai a pagina»: dal binder fisico alla pagina giusta, evidenziata
+document.getElementById("goto").addEventListener("submit",e=>{e.preventDefault();const n=+document.getElementById("goto-n").value;if(!n||n<1||n>56)return;
+ const pg=document.querySelector(`#journey .pg[data-pg="${n}"]`);if(!pg)return;document.getElementById("goto-n").blur();closeIx(false);
+ const st=pg.closest(".stop"),one=innerWidth>760;(one?st:pg).scrollIntoView({behavior:SMOOTH()});history.replaceState(null,"","#"+st.id);setTimeout(()=>flash(pg),one?250:450)});
+paintVb();
+
+
+// ---- Musica: una scaletta lo-fi di Johto dal lettore ufficiale di Spotify (album pubblicati su licenza) ----
+(()=>{const btn=document.getElementById("mu"),box=document.getElementById("mu-pl"),ls=document.getElementById("mu-ls");
+ const TR=[["Route 30","Mikel · Poké & Chill","2Rp3lfMI1XgoBHYMFlKdpw"],["New Bark Town","Besso0 & Save Point","2Phzbp1Xej3nFyxKHBnKcT"],["Azalea Town","Mikel · Poké & Chill","0uanFLRIXsi1PgBync64NJ"],
+  ["Ecruteak City","Mikel · Poké & Chill","1PWaQlb10i9CEBNs1zKQou"],["New Bark Town","Super Lofi 64 · Poké Lofi","2j5pyPFfcGgSyCOQOQGmep"],["Azalea Town","Besso0 & Save Point","4Hba7YJ05YKP8BB1tUXS5b"],["Ecruteak City","Super Lofi 64 · Poké Lofi","06ipmxCPwyoZ9KdliVQ5PQ"]];
+ let ctrl=null,loading=false,playing=false,cur=0,pend=null,wasPlaying=false,started=false,manual=false;
+ ls.innerHTML=TR.map(([p,a],i)=>`<li data-i="${i}"><button type="button"><i>${i+1}</i><span>${esc(p)}<small>${esc(a)}</small></span></button></li>`).join("");
+ function paint(){btn.classList.toggle("on",playing);btn.classList.toggle("off",!playing);btn.setAttribute("aria-label",box.classList.contains("min")?"Open the music":"Minimise the music");
+  ls.querySelectorAll("li").forEach(li=>li.classList.toggle("cur",+li.dataset.i===cur))}
+ function playTrack(i){cur=(i+TR.length)%TR.length;paint();const uri="spotify:track:"+TR[cur][2];if(!ctrl){pend=uri;load();return}ctrl.loadUri(uri);ctrl.play()}
+ function load(){if(ctrl||loading)return;loading=true;
+  window.onSpotifyIframeApiReady=API=>{API.createController(document.getElementById("mu-embed"),{uri:pend||"spotify:track:"+TR[0][2],width:"100%",height:80,theme:"dark"},c=>{ctrl=c;
+   c.addListener("ready",()=>{if(pend){pend=null;c.play()}});
+   c.addListener("playback_update",e=>{const d=e&&e.data||{};playing=!d.isPaused;if(playing&&d.position>0){started=true;disarm()}
+    // a fine brano passa al successivo
+    if(d.isPaused&&wasPlaying&&d.duration&&d.position>=d.duration-1500){wasPlaying=false;playTrack(cur+1);return}wasPlaying=!d.isPaused;paint()})})};
+  const sc=document.createElement("script");sc.src="https://open.spotify.com/embed/iframe-api/v1";sc.async=true;
+  sc.onerror=()=>{loading=false;document.getElementById("mu-embed").innerHTML='<a href="https://open.spotify.com/track/'+TR[cur][2]+'" target="_blank" rel="noopener">Listen on Spotify</a>'};document.head.appendChild(sc)}
+ const show=on=>{box.classList.toggle("min",!on);paint()};
+ btn.addEventListener("click",()=>{const opening=box.classList.contains("min");show(opening);if(opening&&!started&&!playing){manual=true;disarm();playTrack(cur)}});
+ ls.addEventListener("click",e=>{const li=e.target.closest("li");if(li){manual=true;disarm();playTrack(+li.dataset.i)}});
+ document.getElementById("mu-min").addEventListener("click",()=>show(false));
+ document.getElementById("mu-x").addEventListener("click",()=>{manual=true;disarm();if(ctrl&&playing)ctrl.pause();show(false)});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.classList.contains("min"))show(false)});
+ // Avvio di default su "Percorso 30". I browser vietano l'audio prima di un gesto del visitatore:
+ // si prova subito e, se viene bloccato, parte al primo tocco/clic/tasto in qualsiasi punto della pagina.
+ const EV=["click","touchend","keydown"];
+ function kick(e){if(manual||playing||(e&&e.target&&e.target.closest&&e.target.closest("#mu,#mu-pl")))return;if(ctrl)ctrl.play();else playTrack(0)}
+ function disarm(){EV.forEach(t=>document.removeEventListener(t,kick,true))}
+ EV.forEach(t=>document.addEventListener(t,kick,true));
+ playTrack(0);
+ paint()})();
+
+// scintille sulla copertina
+(()=>{const c=document.querySelector(".cover");for(let i=0;i<18;i++){const s=document.createElement("i");s.className="spark";s.style.left=(5+Math.random()*90)+"%";s.style.top=(8+Math.random()*80)+"%";s.style.animationDelay=(Math.random()*5)+"s";c.appendChild(s)}})();
+
+// ---- avvio: subito con il contenuto del progetto, poi i cambi e le immagini ----
+try{MODS=JSON.parse(localStorage.getItem("jj-viaggio-mods")||"{}")||{};UPS=JSON.parse(localStorage.getItem("jj-viaggio-ups")||"{}")||{}}catch(e){}
+apply();buildStatic();buildJourney();(()=>{let i=0;try{i=+(localStorage.getItem("jj-viaggio-jm2")||0)||0}catch(e){}jmSelect(i<PLACES2.length?i:0)})();paintVb();
+if(location.hash&&location.hash.length>1){const el=document.getElementById(location.hash.slice(1));el&&el.scrollIntoView({behavior:"instant"})}
+(function(){const cfg=window.FIREBASE_CONFIG;if(!cfg||!window.firebase)return;try{firebase.initializeApp(cfg);DB=firebase.firestore()}catch(e){return}
+ let m=null,u=null,ready=0;const done=()=>{if(++ready<2)return;const nm=JSON.stringify(m),nu=JSON.stringify(u);if(nm===JSON.stringify(MODS)&&nu===JSON.stringify(UPS)){observe();return}
+  MODS=m;UPS=u;try{localStorage.setItem("jj-viaggio-mods",nm);localStorage.setItem("jj-viaggio-ups",nu)}catch(e){}const a=[...document.querySelectorAll(".stop")].find(z=>z.getBoundingClientRect().bottom>0),off=a?a.getBoundingClientRect().top:0,aid=a&&window.scrollY>200?a.id:null;apply();buildJourney();vbCur=-2;requestAnimationFrame(paintVb);if(aid){const n=document.getElementById(aid);window.scrollTo({top:n.getBoundingClientRect().top+window.scrollY-off,behavior:"instant"})}};
+ DB.doc("binder/modifiche").get().then(s=>{m=(s.exists&&s.data().slots)||{};Object.keys(m).forEach(k=>{if(!m[k])delete m[k]})}).catch(()=>{m=MODS}).finally(done);
+ u={};done()})();
 </script>
 </body>
 </html>
