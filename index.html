@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Johto Journal</title>
+<meta name="description" content="Johto, revisited. A new stop every Monday, from New Bark Town to Mt. Silver.">
+<meta name="theme-color" content="#11281b">
+<link rel="icon" href="avatar.png">
+<meta property="og:title" content="The Johto Journal">
+<meta property="og:description" content="Johto, revisited. A new stop every Monday.">
+<meta property="og:image" content="avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#11281b;--bg2:#173523;--line:rgba(216,183,101,.35);--gold:#d8b765;--ink:#f3e7c4;--soft:#cdbf98;--dim:#8f9a85;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,#1f4330 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:400 16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;padding:0 max(18px,env(safe-area-inset-left)) 0 max(18px,env(safe-area-inset-right))}
+.wrap{max-width:760px;margin:0 auto}
+.serif{font-family:"Shippori Mincho B1",Georgia,serif}
+.kick{font-weight:700;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+header{padding:56px 0 28px;text-align:center}
+header img{width:84px;height:84px;border-radius:50%;display:block;margin:0 auto 22px;box-shadow:0 0 0 1px var(--line)}
+h1{font-family:"Shippori Mincho B1",Georgia,serif;font-weight:800;font-size:clamp(44px,11vw,76px);line-height:1;margin:14px 0 14px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--soft);max-width:30em;margin:0 auto}
+.ig{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:10px 18px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.04em}
+.status{margin:26px auto 0;padding:14px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
+.status b{color:var(--ink);font-weight:700}
+.route{list-style:none;padding:0;margin:26px 0 40px;position:relative}
+.route::before{content:"";position:absolute;left:31px;top:10px;bottom:10px;border-left:1.5px dashed var(--line)}
+.stop{position:relative;margin:0 0 14px}
+.row{display:flex;align-items:center;gap:16px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:8px 0;cursor:pointer}
+.row:disabled{cursor:default}
+.dot{flex:none;width:64px;height:64px;border-radius:50%;background:var(--bg2);box-shadow:0 0 0 1.5px var(--line);display:grid;place-items:center;overflow:hidden;position:relative;z-index:1}
+.dot img{width:84%;height:84%;object-fit:contain}
+.locked .dot img{filter:grayscale(1) brightness(.35)}
+.meta{min-width:0;flex:1}
+.meta .kick{font-size:11px}
+.meta h2{font-family:"Shippori Mincho B1",Georgia,serif;font-weight:700;font-size:24px;line-height:1.15;margin-top:2px}
+.locked .meta h2{color:var(--dim)}
+.when{font-size:13px;color:var(--dim);margin-top:2px}
+.open .when{color:var(--gold)}
+.chev{flex:none;color:var(--gold);transition:transform .25s}
+.stop.expanded .chev{transform:rotate(90deg)}
+.detail{display:none;margin:8px 0 18px 80px}
+.stop.expanded .detail{display:block}
+.detail p{color:var(--soft);max-width:34em}
+.jp{font-size:13px;letter-spacing:.3em;color:var(--dim);margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.card{aspect-ratio:63/88;border-radius:8px;overflow:hidden;background:var(--bg2);box-shadow:0 6px 16px rgba(0,0,0,.35);border:0;padding:0;cursor:zoom-in}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.posts{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.posts a{font-size:13px;color:var(--gold)}
+footer{padding:20px 0 calc(40px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--dim);border-top:1px solid var(--line)}
+footer a{color:var(--dim)}
+#lb{position:fixed;inset:0;background:rgba(5,14,9,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px;z-index:9}
+#lb[hidden]{display:none}
+#lb img{max-width:min(420px,88vw);max-height:76vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#lb .cap{font-size:14px;color:var(--soft);text-align:center}
+#lb .cap b{color:var(--ink);font-family:"Shippori Mincho B1",Georgia,serif;font-size:20px;display:block}
+@media (max-width:520px){.detail{margin-left:0}.route::before{display:none}.dot{width:56px;height:56px}.meta h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <img src="avatar.png" alt="">
+ <div class="kick">The Johto Journal</div>
+ <h1>Johto, <em>revisited.</em></h1>
+ <p class="lead">A new stop every Monday, from New Bark Town to the summit of Mt. Silver. The places, the cards, and the moments we only noticed years later.</p>
+ <a class="ig" href="https://www.instagram.com/the.johto.journal/" target="_blank" rel="noopener">Follow @the.johto.journal</a>
+ <div class="status" id="status"></div>
+</header>
+<ol class="route" id="route"></ol>
+<footer>Card images via <a href="https://tcgdex.dev" target="_blank" rel="noopener">TCGdex</a>. Artwork from <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>.</footer>
+</div>
+<div id="lb" hidden><img alt=""><div class="cap"></div></div>
+<script src="stops.js"></script>
+<script>
+const PREVIEW=/[?&]preview\b/.test(location.search),NOW=new Date();
+const ART=n=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${n}.png`;
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const isOpen=s=>PREVIEW||new Date(s.open)<=NOW;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const META={};
+async function cardInfo(r){const k=r.set+'-'+r.lid;if(META[k])return META[k];
+ try{const j=await fetch(`https://api.tcgdex.net/v2/en/cards/${encodeURIComponent(k)}`).then(x=>x.ok?x.json():null);META[k]=j||{};}catch(e){META[k]={}}return META[k]}
+function imgUrl(c,q){const r=c.r;if(!r||!r.set)return '';if(r.serie)return `https://assets.tcgdex.net/en/${r.serie}/${r.set}/${encodeURIComponent(r.lid)}/${q}.webp`;return ''}
+function render(){
+ const openN=STOPS.filter(isOpen).length,next=STOPS.find(s=>!isOpen(s));
+ document.getElementById('status').innerHTML=openN?`<span><b>${openN}</b> of ${STOPS.length} stops open</span><span>${next?'Next: '+esc(next.title)+', '+fmt(new Date(next.open)):'The journey is complete'}</span>`
+  :`<span>The journey starts soon</span><span>First stop: <b>${fmt(new Date(STOPS[0].open))}</b></span>`;
+ document.getElementById('route').innerHTML=STOPS.map((s,i)=>{const o=isOpen(s);
+  return `<li class="stop ${o?'open':'locked'}" data-i="${i}"><button class="row" ${o?'':'disabled'} aria-expanded="false">
+   <span class="dot">${s.art?`<img src="${ART(s.art)}" alt="" loading="lazy">`:''}</span>
+   <span class="meta"><span class="kick">${esc(s.place)}</span><h2>${esc(s.title)}</h2><div class="when">${o?'Open':'Opens '+fmt(new Date(s.open))}</div></span>
+   ${o?'<span class="chev" aria-hidden="true">›</span>':''}</button><div class="detail"></div></li>`}).join('');
+}
+function openStop(li){const s=STOPS[li.dataset.i],d=li.querySelector('.detail');
+ if(!d.innerHTML){d.innerHTML=`${s.jp?`<div class="jp">${esc(s.jp)}</div>`:''}${s.desc?`<p>${esc(s.desc)}</p>`:''}
+  <div class="cards">${s.cards.map((c,j)=>{const u=imgUrl(c,'low');return `<button class="card" data-j="${j}" aria-label="${esc(c.s)}">${u?`<img src="${u}" alt="${esc(c.s)}" loading="lazy">`:''}</button>`}).join('')}</div>
+  ${s.posts.length?`<div class="posts">${s.posts.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label||'See the post')} ↗</a>`).join('')}</div>`:''}`;
+  s.cards.forEach((c,j)=>{if(!imgUrl(c,'low')&&c.r&&c.r.set)cardInfo(c.r).then(m=>{if(m.image){c.img=m.image;const b=d.querySelector(`[data-j="${j}"]`);b.innerHTML=`<img src="${m.image}/low.webp" alt="${esc(m.name||c.s)}" loading="lazy">`}})})}
+ li.classList.toggle('expanded');li.querySelector('.row').setAttribute('aria-expanded',li.classList.contains('expanded'))}
+document.addEventListener('click',async e=>{const card=e.target.closest('.card');
+ if(card){const s=STOPS[card.closest('.stop').dataset.i],c=s.cards[card.dataset.j],lb=document.getElementById('lb');
+  lb.querySelector('img').src=c.img?c.img+'/high.webp':imgUrl(c,'high');lb.querySelector('.cap').innerHTML=`<b>&nbsp;</b>${esc(c.s)}`;lb.hidden=false;
+  const m=c.r&&c.r.set?await cardInfo(c.r):{};lb.querySelector('.cap').innerHTML=`<b>${esc(m.name||'')}</b>${esc((m.set&&m.set.name)||c.s.replace(/\s\S+$/,''))} · ${esc(c.s.split(' ').pop())}${m.illustrator?' · Illus. '+esc(m.illustrator):''}`;return}
+ if(e.target.closest('#lb')){document.getElementById('lb').hidden=true;return}
+ const row=e.target.closest('.row');if(row&&!row.disabled)openStop(row.closest('.stop'))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').hidden=true});
+render();
+</script>
+</body>
+</html>
