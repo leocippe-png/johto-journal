@@ -3,11 +3,8 @@
 // Preview everything with ?preview at the end of the address.
 window.JOURNAL = {
   unlock: {
-    // PROVA: stato dopo i primi 4 post (da togliere)
-    "frontespizio": { at: "2026-12-15T00:00:00+01:00", post: "" },
-    "foglianova": { at: "2026-12-15T00:00:00+01:00", post: "" },
-    "partenza": { at: "2026-12-15T00:00:00+01:00", post: "" },
-    "percorsi-29-32": { at: "2026-12-15T00:00:00+01:00", post: "" },
+    // "frontespizio": { at: "2027-01-04T19:00:00+01:00", post: "https://www.instagram.com/p/..." },
+    // "foglianova":   { at: "2027-01-04T19:00:00+01:00", post: "https://www.instagram.com/p/..." },
   },
   stops: {
     "frontespizio": { title: "Before You Leave", desc: "Before you step out the door. The pagoda and the lighthouse on the horizon, the Pokégear map opened for the first time, the door of Elm's lab.", pages: { 1: "The journey begins" } },
