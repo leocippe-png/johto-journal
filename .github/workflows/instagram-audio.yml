@@ -1,0 +1,31 @@
+name: Instagram audio search
+
+# Read-only: lists tracks from Instagram's audio catalog that can be attached to Reels via the API.
+on:
+  workflow_dispatch:
+    inputs:
+      queries:
+        description: 'Comma-separated searches'
+        required: false
+        default: 'pokemon lofi,johto,new bark town,pokemon gold silver,lofi chill'
+      type:
+        description: 'music or original_sound'
+        required: false
+        default: 'music'
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Search the audio catalog
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: '17841438222277511'
+          QUERIES: ${{ github.event.inputs.queries }}
+          AUDIO_TYPE: ${{ github.event.inputs.type }}
+        run: node scripts/ig-audio.mjs
