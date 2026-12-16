@@ -31,6 +31,7 @@ jobs:
       - name: Publish queued posts
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: '17841438222277511'
           PAGES_BASE: https://leocippe-png.github.io/johto-journal
           ONLY: ${{ github.event.inputs.only }}
         run: node scripts/ig-publish.mjs
