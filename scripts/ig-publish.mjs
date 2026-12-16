@@ -103,7 +103,18 @@ for (const d of dirs) {
     creation = (await call('POST', `/${IG}/media`, { media_type: 'CAROUSEL', children: children.join(','), caption: post.caption })).id;
   }
   await waitFinished(creation);
-  const { id } = await call('POST', `/${IG}/media_publish`, { creation_id: creation });
+  // Instagram sometimes answers media_publish with an error (e.g. 4 / 2207051 "azione bloccata")
+  // even though the post went live. Before failing, look for it among the latest posts, so a retry never duplicates it.
+  let id;
+  try { ({ id } = await call('POST', `/${IG}/media_publish`, { creation_id: creation })); }
+  catch (e) {
+    console.log(`  media_publish answered with an error, checking whether the post went live anyway: ${e.message}`);
+    await sleep(15000);
+    const recent = (await call('GET', `/${IG}/media`, { fields: 'id,caption,timestamp', limit: '5' })).data || [];
+    const hit = recent.find(m => (m.caption || '').trim() === post.caption.trim() && Date.now() - Date.parse(m.timestamp) < 15 * 60000);
+    if (!hit) throw e;
+    id = hit.id; console.log(`  it did: ${id}`);
+  }
   let permalink = '';
   for (let i = 0; i < 5 && !permalink; i++) {
     try { permalink = (await call('GET', `/${id}`, { fields: 'permalink' })).permalink || ''; } catch { await sleep(3000); }
