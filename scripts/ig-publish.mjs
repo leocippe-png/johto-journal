@@ -5,8 +5,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const API = 'https://graph.instagram.com/v23.0';
-const TOKEN = process.env.IG_TOKEN;
+const TOKEN = (process.env.IG_TOKEN || '').trim();
+// Instagram-login tokens (IGA...) use graph.instagram.com; Facebook/system-user tokens (EAA...) use graph.facebook.com.
+const API = TOKEN.startsWith('EAA') ? 'https://graph.facebook.com/v23.0' : 'https://graph.instagram.com/v23.0';
+const IG_USER_ID = (process.env.IG_USER_ID || '').trim();
 const BASE = (process.env.PAGES_BASE || '').replace(/\/$/, '');
 const ONLY = (process.env.ONLY || '').trim(); // optional: publish just this folder
 const QUEUE = 'social/queue';
@@ -65,9 +67,15 @@ function unlockStop(stop, at, link) {
   console.log(`  unlocked stop ${stop}`);
 }
 
-const me = await call('GET', '/me', { fields: 'user_id,username' });
-const IG = me.user_id;
-console.log(`Account: @${me.username} (${IG})`);
+let IG = IG_USER_ID;
+if (API.includes('graph.instagram.com')) {
+  const me = await call('GET', '/me', { fields: 'user_id,username' });
+  IG = me.user_id || IG;
+  console.log(`Account: @${me.username} (${IG}) via ${API}`);
+} else {
+  const me = await call('GET', `/${IG}`, { fields: 'username' });
+  console.log(`Account: @${me.username} (${IG}) via ${API}`);
+}
 
 const dirs = fs.readdirSync(QUEUE).filter(d => fs.statSync(path.join(QUEUE, d)).isDirectory()).sort()
   .filter(d => !ONLY || d === ONLY);
