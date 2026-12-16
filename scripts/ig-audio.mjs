@@ -13,7 +13,9 @@ for (const q of QUERIES.length ? QUERIES : ['']) {
   const r = await fetch(u); const j = await r.json().catch(() => ({}));
   console.log(`\n=== "${q || '(trending)'}" → HTTP ${r.status}`);
   if (j.error) { console.log('ERROR', JSON.stringify(j.error)); out.push(`### ${q}\nERROR ${j.error.message} (${j.error.code}/${j.error.error_subcode || ''})`); continue; }
-  const items = j.data || [];
+  const safe = { ...j }; delete safe.paging;
+  console.log('raw:', JSON.stringify(safe).slice(0, 1500));
+  const items = Array.isArray(j.data) ? j.data : (j.data && (j.data.items || j.data.audio)) || j.items || [];
   if (items[0]) console.log('fields:', Object.keys(items[0]).join(', '));
   const rows = items.slice(0, 20).map(a => `| ${a.id} | ${a.title || a.name || ''} | ${a.display_artist || a.ig_username || ''} | ${a.duration_in_ms || a.duration || ''} |`);
   rows.forEach(x => console.log(x));
