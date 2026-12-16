@@ -59,10 +59,12 @@ function romeIso(d = new Date()) {
 function unlockStop(stop, at, link) {
   const file = 'journal.js';
   let src = fs.readFileSync(file, 'utf8');
-  if (new RegExp(`^\\s*"${stop}"\\s*:\\s*\\{\\s*at:`, 'm').test(src)) { console.log(`  stop ${stop} already unlocked`); return; }
+  const line = `    "${stop}": { at: "${at}", post: "${link}" },`;
+  const re = new RegExp(`^\\s*"${stop}"\\s*:\\s*\\{\\s*at:.*$`, 'm');
+  if (re.test(src)) { fs.writeFileSync(file, src.replace(re, line)); console.log(`  stop ${stop} re-linked to the new post`); return; }
   const marker = /(\n\s*unlock:\s*\{\n)/;
   if (!marker.test(src)) throw new Error('unlock block not found in journal.js');
-  src = src.replace(marker, `$1    "${stop}": { at: "${at}", post: "${link}" },\n`);
+  src = src.replace(marker, `$1${line}\n`);
   fs.writeFileSync(file, src);
   console.log(`  unlocked stop ${stop}`);
 }
