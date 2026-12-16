@@ -1,0 +1,43 @@
+name: Instagram publish
+
+# Publishes approved posts from social/queue/ to @the.johto.journal through the Instagram API,
+# then records published.json and unlocks the matching stop in journal.js.
+on:
+  push:
+    branches: [main]
+    paths: ['social/queue/**/post.json']
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Publish only this queue folder (optional, e.g. 03-stop1-before-you-leave)'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Publish queued posts
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          PAGES_BASE: https://leocippe-png.github.io/johto-journal
+          ONLY: ${{ github.event.inputs.only }}
+        run: node scripts/ig-publish.mjs
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "the-johto-journal-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add social/queue journal.js
+          git diff --cached --quiet || (git commit -m "Instagram: record published posts" && git push)
