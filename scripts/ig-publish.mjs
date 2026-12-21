@@ -30,14 +30,14 @@ async function call(method, url, params = {}) {
 async function waitLive(url) {
   for (let i = 0; i < 60; i++) {
     const r = await fetch(url, { method: 'HEAD' }).catch(() => null);
-    if (r && r.ok && (r.headers.get('content-type') || '').includes('image')) return;
+    if (r && r.ok && /image|video/.test(r.headers.get('content-type') || '')) return;
     await sleep(10000);
   }
   throw new Error(`Image not live on Pages after 10 minutes: ${url}`);
 }
 
-async function waitFinished(id) {
-  for (let i = 0; i < 30; i++) {
+async function waitFinished(id, tries = 30) {
+  for (let i = 0; i < tries; i++) {
     const s = await call('GET', `/${id}`, { fields: 'status_code' });
     if (s.status_code === 'FINISHED') return;
     if (s.status_code === 'ERROR' || s.status_code === 'EXPIRED') throw new Error(`Container ${id}: ${s.status_code}`);
@@ -89,11 +89,28 @@ for (const d of dirs) {
   const post = JSON.parse(fs.readFileSync(pj, 'utf8'));
   if (post.publish !== true) { console.log(`${d}: not approved (publish != true), skipped`); continue; }
   if (post.not_before && new Date(post.not_before) > new Date()) { console.log(`${d}: waits until ${post.not_before}`); continue; }
+  const url = f => `${BASE}/${QUEUE}/${d}/${f}`;
+  let creation;
+  if (post.video) {
+    // Reel: video from Pages, optional cover, optional track from Instagram's audio catalog
+    console.log(`${d}: reel ${post.video}`);
+    await waitLive(url(post.video)); if (post.cover) await waitLive(url(post.cover));
+    const base = { media_type: 'REELS', video_url: url(post.video), caption: post.caption, share_to_feed: 'true' };
+    if (post.cover) base.cover_url = url(post.cover);
+    const tracks = [post.audio_id, post.audio_fallback_id].filter(Boolean);
+    let lastErr;
+    for (const a of tracks.length ? tracks : [null]) {
+      const params = { ...base };
+      if (a) params.audio_configuration = JSON.stringify({ audio_id: String(a), audio_volume: post.audio_volume ?? 100, video_volume: post.video_volume ?? 0 });
+      try { creation = (await call('POST', `/${IG}/media`, params)).id; await waitFinished(creation, 90); console.log(`  container ready${a ? ' with audio ' + a : ''}`); break; }
+      catch (e) { lastErr = e; creation = null; console.log(`  audio ${a} failed: ${e.message}`); }
+    }
+    if (!creation) throw lastErr;
+  } else {
   console.log(`${d}: ${post.images.length} image(s)`);
-  const urls = post.images.map(f => `${BASE}/${QUEUE}/${d}/${f}`);
+  const urls = post.images.map(f => url(f));
   for (const u of urls) await waitLive(u);
 
-  let creation;
   if (urls.length === 1) {
     creation = (await call('POST', `/${IG}/media`, { image_url: urls[0], caption: post.caption })).id;
   } else {
@@ -103,6 +120,7 @@ for (const d of dirs) {
     creation = (await call('POST', `/${IG}/media`, { media_type: 'CAROUSEL', children: children.join(','), caption: post.caption })).id;
   }
   await waitFinished(creation);
+  }
   // Instagram sometimes answers media_publish with an error (e.g. 4 / 2207051 "azione bloccata")
   // even though the post went live. Before failing, look for it among the latest posts, so a retry never duplicates it.
   let id;
