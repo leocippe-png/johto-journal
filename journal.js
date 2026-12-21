@@ -3,6 +3,7 @@
 // Preview everything with ?preview at the end of the address.
 window.JOURNAL = {
   unlock: {
+    "foglianova": { at: "2026-12-21T12:10:04+01:00", post: "https://www.instagram.com/p/DhNVnLSoDgL/" },
     "frontespizio": { at: "2026-12-16T15:12:52+01:00", post: "https://www.instagram.com/p/DhAyjWFAEAo/" },
     // "frontespizio": { at: "2027-01-04T19:00:00+01:00", post: "https://www.instagram.com/p/..." },
     // "foglianova":   { at: "2027-01-04T19:00:00+01:00", post: "https://www.instagram.com/p/..." },
